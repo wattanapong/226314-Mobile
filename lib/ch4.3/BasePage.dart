@@ -9,12 +9,20 @@ class BasePage extends StatefulWidget {
   @override
   State createState() {
     return BasePageState();
+    
   }
 }
 
 class BasePageState extends State<BasePage> {
 
-  final List<String> routes = ['/', '/product', '/about'];
+  final List<String> routes = ['/', '/product', '/product_plus', '/about'];
+  late int selectedIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedIndex = widget.index;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +34,13 @@ class BasePageState extends State<BasePage> {
       body: widget.body,
         bottomNavigationBar:
         BottomNavigationBar(
-          currentIndex: widget.index,
-          selectedItemColor: Colors.amber[800],
+          type: BottomNavigationBarType.fixed,
+        currentIndex: selectedIndex,
+        selectedItemColor: Colors.amber.shade800,
+        unselectedItemColor: Colors.grey.shade700,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
+
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
@@ -38,14 +51,28 @@ class BasePageState extends State<BasePage> {
               label: 'Product',
             ),
             BottomNavigationBarItem(
+              icon: Icon(Icons.storefront_rounded),
+              label: 'Product+',
+            ),
+            BottomNavigationBarItem(
               icon: Icon(Icons.info),
               label: 'About',
             ),
           ],
-          onTap: (index) =>
-              setState(() {
-                Navigator.pushNamed(context, routes[index]);
-              }),
+          onTap: (index) {
+                if (index == selectedIndex) {
+                  return;
+                }
+
+                setState(() {
+                  selectedIndex = index;
+                });
+
+                Navigator.pushReplacementNamed(
+                  context,
+                  routes[index],
+                );
+              }
         )
     );
   }

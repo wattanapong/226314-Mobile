@@ -18,7 +18,7 @@ class AboutPage extends StatelessWidget {
         )
     );
 
-    return BasePage(body: body, index: 2);
+    return BasePage(body: body, index: 3);
   }
 }
 
